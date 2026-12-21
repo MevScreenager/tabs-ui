@@ -47,7 +47,7 @@ export const Level = ({children: nodes, parentId, total, level}: LevelProps) => 
                 </Label>
             </Popover>
             
-            <Flex gap='spacing-1' flexGrow className={s.tabs}>
+            <Flex gap='spacing-1' flexGrow className={s.tabs} role='tablist' aria-label={`Вкладки уровня ${level}`}>
                 {tabsFixed?.map((node, i) => <Tab key={`tab-fix-${node.$id}-${i}`} tab={node}/>)}
                 {tabs?.map((tab, i) => <Tab key={`tab-${tab.$id}-${i}`} tab={tab}/>)}
             </Flex>
@@ -55,12 +55,12 @@ export const Level = ({children: nodes, parentId, total, level}: LevelProps) => 
                 {
                     !!nodes &&
                     <Popover content={<Text style={{padding: '4px 8px'}}>Закрыть все вкладки на уровне {level}</Text>}>
-                        <Button view="flat" onClick={() => onCloseAll(parentId)} className={s.closeAll}>
+                        <Button view="flat" aria-label={`Закрыть все вкладки на уровне ${level}`} onClick={() => onCloseAll(parentId)} className={s.closeAll}>
                             <Icon data={Xmark}/>
                         </Button>
                     </Popover>
                 }
-                <Button view='flat' onClick={e => onAddClick(e, true)} onContextMenu={e => onAddClick(e, false)}>
+                <Button view='flat' aria-label={`Добавить вкладку на уровень ${level}`} onClick={e => onAddClick(e, true)} onContextMenu={e => onAddClick(e, false)}>
                     <Icon data={Plus}/>
                 </Button>
             </Flex>

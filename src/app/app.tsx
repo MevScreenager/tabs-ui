@@ -24,7 +24,7 @@ function App() {
                     (!!active || !levels.length) &&
                     <Level 
                         parentId={active?.$id ?? ROOT_ID} 
-                        level={active?.$level ? active.$level + 1 : ROOT_LEVEL}
+                        level={(active?.$level ?? ROOT_LEVEL) + 1}
                     />
                 }
             </Flex>

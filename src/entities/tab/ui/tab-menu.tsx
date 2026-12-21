@@ -1,9 +1,9 @@
 'use client'
 
-import { Button, ButtonButtonProps, ButtonProps, Divider, Flex, Icon, IconProps, Popover, Text, TextInput, TextInputProps, } from "@gravity-ui/uikit"
+import { Button, ButtonButtonProps, Divider, Flex, Icon, IconProps, Popover, Text, TextInput, TextInputProps, } from "@gravity-ui/uikit"
 import { useMenu } from "../model/useMenu"
 import { useTabs } from "../../../../../tabs/src";
-import {Check, ChevronRight, CopyPlus, Folders, Pencil, Pin, PinSlash, Plus} from '@gravity-ui/icons';
+import {Check, ChevronRight, CopyPlus, Folders, Pencil, Pin, PinSlash} from '@gravity-ui/icons';
 import { useEffect, useState } from "react";
 import s from './tab.module.css'
 
@@ -12,7 +12,7 @@ type MenuProps = {
 
 export const TabMenu = ({}: MenuProps) => {
     const { tab, setTab, position } = useMenu()
-    const { groups, onClose, onFix, onRename, onGroup, onDeleteFromGroup, onUpdate } = useTabs()
+    const { groups, onClose, onDuplicate, onFix, onRename, onGroup, onDeleteFromGroup, onUpdate } = useTabs()
     const [upName, setUpName] = useState<string>('')
     const [newGroup, setNewGroup] = useState<string>('')
 
@@ -51,7 +51,7 @@ export const TabMenu = ({}: MenuProps) => {
                 />
             </MenuItem>
             <MenuItem icon={{data: tab.isFix ? PinSlash : Pin}} onClick={() => onFix(tab.$id, !tab.isFix)} text={tab.isFix ? 'Открепить' : 'Закрепить'}/>
-            <MenuItem icon={{data: CopyPlus}} disabled text='Дублировать'/>
+            <MenuItem icon={{data: CopyPlus}} onClick={() => onDuplicate(tab.$id)} text='Дублировать'/>
             <Divider/>
             <MenuItem onClick={() => onUpdate(tab.$id, {isPreventClose: !tab.isPreventClose})} text={tab.isPreventClose ? 'Снять имунитет' : 'Имунитет к закрытию'}/>
             <MenuItem onClick={() => onClose(tab.$id)} text='Закрыть'/>

@@ -19,7 +19,8 @@
 
 /* tab-menu */
 .menu {
-    position: absolute;
+    position: fixed;
+    z-index: 100;
 
     /* background-color: rgb(43,47,53); */
     background-color: var(--g-color-base-background);

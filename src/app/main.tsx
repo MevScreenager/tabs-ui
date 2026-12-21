@@ -11,7 +11,8 @@ import './themizator.css';
 import { ThemeProvider } from '@gravity-ui/uikit'
 import { MenuProvider } from '@/entities/tab/index.js'
 
-document.getElementById("app-title").innerText = import.meta.env.VITE_APP_TITLE
+const titleElement = document.getElementById("app-title")
+if (titleElement) titleElement.textContent = import.meta.env.VITE_APP_TITLE
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
