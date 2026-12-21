@@ -1,0 +1,26 @@
+
+.level {
+    min-width: 0;
+    position: relative;
+
+    &:hover {
+        background-color: var(--g-color-base-simple-hover);
+        .closeAll {
+            display: flex;
+        }
+    }
+}
+
+.tabs {
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.label {
+    min-width: 70px;
+}
+
+.closeAll {
+    display: none;
+}

@@ -1,0 +1,12 @@
+
+.app {
+    padding: 8px;
+    position: relative;
+}
+
+
+.levels {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+}

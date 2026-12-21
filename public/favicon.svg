@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" width="300" height="150">
+  <!-- Фон (прозрачный) -->
+  <rect width="300" height="150" fill="none"/>
+
+  <!-- Левая фигурная скобка { -->
+  <path d="M 45 30
+           Q 33 30 33 42
+           L 33 66
+           Q 33 75 21 75
+           Q 33 75 33 84
+           L 33 108
+           Q 33 120 45 120"
+        fill="none" stroke="#ffffff" stroke-width="7.5"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Текст TABS -->
+  <text x="150" y="75"
+        text-anchor="middle"
+        dominant-baseline="central"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="51"
+        font-weight="bold"
+        letter-spacing="4.5"
+        fill="#ffffff">TABS</text>
+
+  <!-- Правая фигурная скобка } -->
+  <path d="M 255 30
+           Q 267 30 267 42
+           L 267 66
+           Q 267 75 279 75
+           Q 267 75 267 84
+           L 267 108
+           Q 267 120 255 120"
+        fill="none" stroke="#ffffff" stroke-width="7.5"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

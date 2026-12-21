@@ -1,0 +1,15 @@
+
+.wrapper {
+    min-height: 200px;
+    height: max-content;
+    max-height: 320px;
+
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 8px;
+}
