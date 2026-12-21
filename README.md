@@ -1,16 +1,60 @@
-# React + Vite
+# tabs-ui
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Демо-приложение и песочница для проверки библиотеки [`tabs-level`](../tabs) в реальном
+React-приложении. Использует компоненты `@gravity-ui/uikit`, Vite и React 19.
 
-Currently, two official plugins are available:
+## Запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev        # dev-сервер Vite
+npm run build      # production-сборка
+npm run preview    # предпросмотр production-сборки
+npm run typecheck  # проверка типов TypeScript
+npm run lint       # ESLint
+```
 
-## React Compiler
+Заголовок страницы берётся из переменной окружения `VITE_APP_TITLE` (см. `.env`).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Как подключена библиотека
 
-## Expanding the ESLint configuration
+`/tabs-ui` не устанавливает `tabs-level` из npm и не использует `file:`-зависимость.
+Демо импортирует исходники ядра напрямую по относительному пути, например:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```ts
+import { useTabs, TabsProvider } from '../../../../tabs/src'
+```
+
+Поэтому:
+
+- перед запуском демо папка `../tabs` должна существовать рядом с `../tabs-ui`;
+- Vite и TypeScript транспилируют исходники `/tabs/src` напрямую, отдельная сборка
+  `/tabs` для запуска демо не требуется;
+- Vite настроен на `dedupe: ['react', 'react-dom']`, чтобы не дублировать React;
+- изменения в `/tabs/src` сразу подхватываются dev-сервером демо.
+
+Если в будущем перейти на публикацию пакета, импорты можно заменить на `from 'tabs-level'`,
+а в `package.json` демо добавить зависимость на пакет или `file:../tabs`.
+
+## Что демонстрируется
+
+- **Многоуровневые вкладки** — компонент `Level` рендерит уровни из `useTabs().levels`,
+  последний уровень добавляет кнопка `+`; новый уровень появляется после активной вкладки.
+- **Добавление** — клик по `+` создаёт активную вкладку, правый клик по `+` создаёт
+  неактивную вкладку (`onAdd`).
+- **Переключение** — клик по вкладке вызывает `onActive`; активная вкладка подсвечивается.
+- **Закрытие** — кнопка `×` на вкладке (`onClose`), групповое закрытие — кнопка `×`
+  справа на уровне (`onCloseAll`); вкладки с флагом `isPreventClose` («Имунитет к закрытию»)
+  переживают групповое закрытие.
+- **Закрепление** — кнопка-пин на закреплённой вкладке и пункт контекстного меню
+  «Закрепить»/«Открепить» (`onFix`); закреплённые вкладки отображаются первыми.
+- **Контекстное меню вкладки** — правый клик по вкладке открывает `TabMenu`:
+  переименование (`onRename`), закрепление (`onFix`), дублирование (`onDuplicate`),
+  иммунитет к закрытию (`onUpdate`), закрытие (`onClose`), управление группами
+  (`onGroup`, `onDeleteFromGroup`).
+- **Группы** — создание новой группы и назначение/снятие группы через меню вкладки.
+- **Панель контента** — `Content` показывает поля активной вкладки из стора
+  (`useTabs().active` и `actives`) и пустое состояние, если активной вкладки нет.
+- **Сохранение состояния** — `TabsProvider` сохраняет дерево в `localStorage`
+  (ключ `tabs.state`) с задержкой 1 секунда между изменениями.
+- **Тёмная/светлая тема** — `ThemeProvider` из Gravity UI (`theme='system'`).

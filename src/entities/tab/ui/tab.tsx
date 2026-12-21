@@ -28,7 +28,7 @@ export const Tab = ({tab}: TabProps) => {
     
         setTab(tab)
         const boundary = e.currentTarget.getBoundingClientRect()
-        setPosition({x: e.currentTarget.offsetLeft, y: boundary.top + boundary.height + 6})
+        setPosition({x: boundary.left, y: boundary.bottom + 6})
     }
 
     const btnProps: ButtonProps = {
@@ -41,21 +41,30 @@ export const Tab = ({tab}: TabProps) => {
             gap='spacing-1' 
             alignItems='center' 
             className={clsx(s.tab, tab.isActive && s.tab_active)} 
+            role='tab'
+            aria-selected={tab.isActive}
+            tabIndex={0}
             onClick={() => onActive(tab.$id)}
+            onKeyDown={e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    onActive(tab.$id)
+                }
+            }}
             onContextMenu={onContextMenu}
             onMouseEnter={() => setHover(true)}
             onMouseLeave={() => setHover(false)}
         >
             { 
                 tab.isFix && (
-                    <Button {...btnProps} onClick={() => onFix(tab.$id, !tab.isFix)}>
+                    <Button {...btnProps} aria-label={tab.isFix ? 'Открепить вкладку' : 'Закрепить вкладку'} onClick={() => onFix(tab.$id, !tab.isFix)}>
                         <Icon data={hover ? PinSlash : Pin}/>{/**PinSlash */}
                     </Button>
                 )
             }
             <Text ellipsis>{tab.title}</Text>
             
-            <Button {...btnProps} onClick={onCloseClick} style={{opacity: hover ? 1 : 0}}>
+            <Button {...btnProps} aria-label='Закрыть вкладку' onClick={onCloseClick} style={{opacity: hover ? 1 : 0}}>
                 <Icon data={Xmark}/>
             </Button>
         </Flex>
